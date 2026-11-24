@@ -48,7 +48,7 @@ A system prompt here is a Claude Code output style: `system-prompts/duet-workflo
 
 The public foundation is [`packages/instructions/duet-core.md` in Duet](https://github.com/Duet-Lab/duet/blob/main/packages/instructions/duet-core.md). Host installs it as the `duet-core` output style. This repository does not carry it as a prompt of its own; `duet-vizier` includes its body whole.
 
-Use `duet-core` by itself for the standard Duet environment, or invoke the `duet-work` skill on top of it for the experimental work format. The `duet-vizier` system prompt is a character of its own with a skill of its own, and does not use `duet-work`. A business using the standard foundation does not need a `system_prompt` override. While the skills are being stabilized, this repository is private and access is granted personally.
+Use `duet-core` by itself for the standard Duet environment, or invoke the `duet-work` skill on top of it for the experimental work format. The `duet-vizier` system prompt is a character of its own with a skill of its own, and does not use `duet-work`. A business using the standard foundation does not need a `system_prompt` override.
 
 ### `duet-vizier`
 
@@ -57,3 +57,7 @@ The Duet Vizier, the faithful version of the Duet assistant, as a business syste
 ### `duet-workflow`
 
 A self-contained work-session prompt with the Duet platform foundation, conversation rules, ticket operations, and work-folder memory. The agent manages the turn, using `turn_report` for its interpretation and `turn_plan` for a multi-step checklist; these tools display the supplied text and state, not a server-managed session. Uses the Backend tool set with `workspace_tree`. An alternative to `duet-core` plus `duet-work`, not an additional conversation layer.
+
+## Tests
+
+Run `./run-tests.sh` from the repository root; CI runs the same script. It tests each tool in an environment built only from the dependencies its own scripts declare, so a test passes only if the tool would run on a user's machine. How tools and their tests are laid out is in `skills/duet-tools/references/writing-a-tool.md`.

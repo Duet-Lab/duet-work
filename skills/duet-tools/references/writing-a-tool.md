@@ -47,4 +47,8 @@ The entry point itself never caches its own bytecode (Python doesn't write it fo
 
 ## Tests
 
-Tests live in `tests/<tool>/` and run with `uv run --with pytest pytest` from the repository root, which is also what CI runs. `tests/<tool>/conftest.py` makes the tool's modules importable as plain top-level names, the way the entry script imports them. Prefer fixture cases (an input file next to its `expected/` output) over assertions in code where the tool transforms files: a case can be read side by side without reading any Python.
+Tests live in `tests/<tool>/`, next to `scripts/<tool>/`, and run with `./run-tests.sh` from the repository root, which is also what CI runs. Extra arguments go to pytest, so `./run-tests.sh -k render` works.
+
+The runner gives every tool an environment of its own, built from pytest and the inline metadata of the tool's entry scripts (all of them, when a tool has several), and from nothing else. A user's machine runs the tool with `uv run --script`, which installs exactly that metadata, so the tests have to see exactly that too. A shared environment would let a tool pass on a library that only another tool, a `pyproject.toml`, or a stray virtualenv supplied. That is why the tests declare no dependencies of their own: no inline metadata in a test file, no requirements file. If a test needs a library, the tool declares it.
+
+`tests/<tool>/conftest.py` makes the tool's modules importable as plain top-level names, the way the entry script imports them. Prefer fixture cases (an input file next to its `expected/` output) over assertions in code where the tool transforms files: a case can be read side by side without reading any Python.

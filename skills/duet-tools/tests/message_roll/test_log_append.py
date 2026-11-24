@@ -1,11 +1,5 @@
-#!/usr/bin/env python3
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["PyYAML==6.0.2"]
-# ///
 """MessageRoll contract: real CLI, temporary files and concurrent processes.
 Only the external Codex executable is substituted; no live model sessions are used.
-Run from the skill folder: uv run --script tests/message_roll/test_log_append.py
 Keep the file name unique in the repository, because pytest collects test modules by base name.
 """
 
