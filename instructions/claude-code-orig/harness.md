@@ -316,10 +316,6 @@ Parallel calls are another matter. Nothing else in the request tells the model i
 
 The short answer: alpha paths in backticks in files, markdown links in chat, and a line number whenever the point rests on a line.
 
-### A related correction in duet-core
-
-duet-core's section on the manifest, "The manifest — `context.json`", describes `system_prompt` as "one alpha path to an output-style file that replaces the client's default prompt". The measurements contradict that. An output style leaves the default body in place, including the intro (in its output-style wording) and all of `# Harness`, and adds the style text to the injected system message. Only agent mode and `--system-prompt` replace the body. **Recommendation:** when deployment moves to agents, reword this line to describe what the deployed file actually does in the mode Duet uses.
-
 ### Draft text for duet-core
 
 **Recommendation, as a starting point for the instruction architecture work.** The draft carries everything above that agent mode removes and duet-core should keep, in duet-core's own style. Names in angle brackets are placeholders.

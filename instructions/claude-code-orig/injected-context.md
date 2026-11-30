@@ -138,7 +138,7 @@ Only when an output style is active. It sits between the model line and the defe
 
 ### What it does
 
-This is where today's duet-core deployment actually lands: not in the `system` field but in the injected message, while the default system prompt stays intact and its intro line changes to "You are an interactive agent that helps users according to your "Output Style"…". The style text competes with the full default prompt and reads as one section among many.
+This is where a prompt deployed as an output style lands: not in the `system` field but in the injected message, while the default system prompt stays intact and its intro line changes to "You are an interactive agent that helps users according to your "Output Style"…". The style text competes with the full default prompt and reads as one section among many.
 
 ### For Duet sessions
 

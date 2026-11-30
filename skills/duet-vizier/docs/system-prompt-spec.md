@@ -22,17 +22,17 @@ The owner then gave the prompt a folder of its own and said what the folder is: 
 
 *The assemblers' notes on the folder:*
 
-- **The style's name.** Because the file is called `system-prompt.md`, the name of the deployed style comes from the `name` field of its frontmatter; without that field Duet would name the style after the file.
+- **The agent's name.** Because the file is called `system-prompt.md`, the name of the deployed agent comes from the `name` field of its frontmatter; without that field Duet would name the agent after the file.
 - **What is deployed.** Duet copies a declared skill folder whole, apart from `tests/` and caches. The deployed copy of the skill therefore also holds the prompt, its common reading and this document. No session is sent to them: `SKILL.md` names them as the system prompt's own files, outside the library.
 - **How the skill is loaded.** The skill is the prompt's pair: a session under the prompt loads it at its start, and no other session loads it. The owner decided this after finding that a Vizier session did not load the skill, because the prompt, `SKILL.md`, this document and the reference on writing instructions all told it not to: "Должно быть наоборот. Скилл /duet-vizier должен грузиться автоматом как пара к системному промпту. Но только тогда и только тогда когда системный промпт =  duet-vizier" (it must be the other way round: the skill must load automatically as the pair of the system prompt, but if and only if the system prompt is duet-vizier). He removed `disable-model-invocation` and `agents/openai.yaml` and wrote the description "Used only with the system prompt duet-vizier."
 
   *The assemblers' choice of how each half is carried, which a maintainer may replace with a better mechanism:*
 
-  - **Always, under the prompt.** Claude Code, as of version 2.1.322, has no setting, no field of a skill's or an output style's frontmatter and no option that loads a skill into the main session at its start: a skill's text enters a session only when it is invoked. So the prompt makes the load a step of the session's start, beside the orientation call: "Load the skill `duet-vizier` right after orientation", under Invocation. A session-start hook could add text to a session, but the hook is not told which system prompt the session runs under, and it would be a change to what Duet deploys, not to this skill.
+  - **Always, under the prompt.** Claude Code, as of version 2.1.322, has no setting, no field of a skill's frontmatter and no option that loads a skill into the main session at its start: a skill's text enters a session only when it is invoked. So the prompt makes the load a step of the session's start, beside the orientation call: "Load the skill `duet-vizier` right after orientation", under Invocation. A session-start hook could add text to a session, but the hook is not told which system prompt the session runs under, and it would be a change to what Duet deploys, not to this skill.
   - **Never, under another prompt.** The skill is deployed into the business folder, so every session opened there has it in its list. What keeps other sessions from loading it is the description, which names the prompt, and the first lines of `SKILL.md`, for a session that loads it by mistake.
   - **A reference may still be read by path.** A session under another prompt is not barred from a file in the folder: the executor who writes instructions is handed `references/instruction-authoring.md` by its path. The decision is about loading the skill.
   - **How it was checked.** In headless sessions of Claude Code 2.1.322, in a folder laid out as Duet deploys a business: under the prompt as it stood before the change, none of two sessions loaded the skill; under the present prompt, three of three loaded it right after orientation, on three different first messages. Under `duet-core` in the same folder, none of four sessions loaded it, on tasks that invited it; two of them read a reference by its path when asked to follow the conventions of a folder that held no other.
-  - **Not checked.** Codex, Kimi Code and Antigravity, where the prompt tells the session to load the skill by the client's own mechanism; an interactive session in a deployed business; and whether the loaded index survives compaction.
+  - **Not checked.** Codex and Antigravity, where the prompt tells the session to load the skill by the client's own mechanism; an interactive session in a deployed business; and whether the loaded index survives compaction.
 
 ## Why the name is Vizier, and why the examples are generic
 
@@ -46,18 +46,15 @@ The two decisions stand together; the second does not undo the first. The generi
 
 ## Why it carries `duet-core` whole
 
-A business `system_prompt` replaces `duet-core` for every session opened in the business folder, in each client Duet deploys it to; in Antigravity it replaces it for a session started with `agy --agent <name>`, because there it is deployed as a custom agent that never becomes the default. A system prompt is one file, so the owner asked for it to include `duet-core` completely and add to it. The part from "What Duet Is" to "Ontology" is therefore the body of `@Duet.git/packages/instructions/duet-core.md`, byte for byte, examples included.
+A business `system_prompt` replaces the client's standard prompt for every session opened in the business folder, in each client Duet deploys it to; in Antigravity it does so for a session started with `agy --agent <name>`, because there it is deployed as a custom agent that never becomes the default. Duet adds no `duet-core` beside it, and a system prompt is one file, so the owner asked for it to include `duet-core` completely and add to it. The part from "What Duet Is" to "Ontology" is therefore the body of `@duet-work.git/instructions/duet-core/duet-core.md`, byte for byte, examples included.
 
 This is a copy, and it falls behind when `duet-core` changes. Until the copy is generated from its source, rebuild that part from the current `duet-core` and check that it matches byte for byte.
 
-The frontmatter carries `keep-coding-instructions: false`, on the owner's word: "сделай пожалуйста keep-coding-instructions: false. эти инструкции нужны агентам-исполнителям, они есть в duet-core" (please make it false; those instructions are needed by the executor agents, and duet-core has them). The Vizier talks with the user and runs the work; the client's coding instructions belong to the executors, who are launched under `duet-core`, whose deployed style keeps them. The assemblers had first set the field to `true`, so that the business prompt would take away no more than `duet-core` does.
+The owner wants the Vizier to run without a client's own coding instructions: "эти инструкции нужны агентам-исполнителям" (those instructions are for the executor agents). The frontmatter needs no field for that, because Duet always deploys a prompt in place of the client's own:
 
-What the field does in each client Duet deploys the prompt to:
-
-- **Claude Code** reads it in the deployed output style and leaves its own coding instructions out of the session.
-- **Kimi Code:** Duet's generated agent file ends with the working directory, the project instructions and the skills, and no longer embeds Kimi's default prompt.
-- **Antigravity:** Duet's generated agent sets `excludeDefaultComponents: true`, so the session runs without Antigravity's default prompt sections and built-in tools, keeping only the tools the agent lists, and without the user-level Duet foundation in `~/.gemini/GEMINI.md`.
-- **Codex** has no such switch. The deployed file replaces its base instructions either way, and the field reaches the model only as a line of frontmatter.
+- **Claude Code:** the prompt is the agent of the main session, and its body replaces the standard prompt.
+- **Codex:** the instructions file replaces its base instructions. It holds the body without the frontmatter.
+- **Antigravity:** the agent has `excludeDefaultComponents: true`, so the session runs without Antigravity's default prompt sections and built-in tools, keeping only the tools the agent lists, and without the user-level `~/.gemini/GEMINI.md`.
 
 ## Why executors get another prompt
 
@@ -327,7 +324,7 @@ The owner also said what "hidden" means. A tool's arguments are public, so the p
 - **The tool.** `orientation` takes two optional arguments, `key` and `interpretation`. Their descriptions are neutral, because every session sees them, executors under `duet-core` included. The contract is in `@Duet.git/spec/PRODUCT.md`, "Orientation", "Calibration".
 - **The key.** The key is `Socrates`, a name from the portrait, after the owner's example. Only "Invocation" in this prompt names it, as one bare instruction with no hint of what to read into the preamble. Like the sentence on orientation before it, this belongs to the prompt alone and was never part of the text the personality was assembled from.
 - **The common reading.** It lives in `system-prompt-calibration.md`, beside the prompt: frontmatter `key`, body the text. The server finds it from the business's manifest, `system_prompt` → that file's stem → `-calibration.md`. A fork that writes its own preamble therefore ships its own riddle and key, with no change to Duet. The file is read from the source on every call, so an edit takes effect without a deploy. An edit in the working tree is therefore live for new sessions before it is reviewed or committed.
-- **What it may not hold.** The common reading never moves into the prompt, and the key never goes into the prompt's frontmatter: Codex receives the deployed copy with its frontmatter, so anything there would reach the model.
+- **What it may not hold.** The common reading never moves into the prompt, and the key never goes into the prompt's frontmatter: the deployed Claude agent keeps the author's fields, where a session can read them.
 
 *Its text* is the assemblers', written from sources of four kinds. The text does not tell them apart, so a maintainer keeps them apart here:
 
@@ -369,5 +366,4 @@ These were raised while assembling the prompt and are not decided:
 - the copy of `duet-core` will drift in the same way;
 - how "must not be analytic" bears on the personality text after the preamble, which is analytic throughout;
 - how a session learns its ticket when the user does not name it, for example a chat opened for a ticket by the extension, which remains a launch question even after `orientation` takes a ticket;
-- three things are called the main one: the main law in the preamble, "your main job is to lower my cognitive load", and "you are here for one thing", and nobody has set their order;
-- Kimi Code has not been checked for the executor launch rule.
+- three things are called the main one: the main law in the preamble, "your main job is to lower my cognitive load", and "you are here for one thing", and nobody has set their order.

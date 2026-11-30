@@ -2,7 +2,7 @@
 
 A library of skills for working with an AI assistant. Some of them belong to [Duet](https://github.com/Duet-Lab/duet), a human–AI operating environment; the rest work on their own.
 
-Each skill is a folder under `skills/` with a `SKILL.md` in the Anthropic skill format, so it can be loaded by Claude Code, claude.ai and other clients that read that format. Experimental system prompts live under `system-prompts/`, and the `duet-vizier` prompt in the folder of its own skill, `skills/duet-vizier/`; the public `duet-core` prompt ships with Duet, not this repository.
+Each skill is a folder under `skills/` with a `SKILL.md` in the Anthropic skill format, so it can be loaded by Claude Code, claude.ai and other clients that read that format. Experimental system prompts live under `system-prompts/`, and the `duet-vizier` prompt in the folder of its own skill, `skills/duet-vizier/`; the `duet-core` prompt is in `instructions/duet-core/`.
 
 ## Skills
 
@@ -42,13 +42,13 @@ Know-how for tuning Claude Code and its VS Code extension: where the relevant fi
 
 ## System prompts
 
-A system prompt here is a Claude Code output style: `system-prompts/duet-workflow.md`, and `skills/duet-vizier/system-prompt.md`. Two kinds of companion file are never set as a system prompt. A calibration file, named after the prompt file with `-calibration.md` and kept beside it, holds the key and the common reading that Duet's `orientation` returns to a session of that prompt. A specification keeps the reasoning behind a prompt; for `duet-vizier` it is `skills/duet-vizier/docs/system-prompt-spec.md`. A business gets one as its system prompt through the `system_prompt` field of its `context.json`, and Duet deploys it to Claude Code, Codex and Kimi Code, and to Antigravity as a custom agent that a session selects with `agy --agent <name>`.
+A system prompt here is one Markdown file with frontmatter: `system-prompts/duet-workflow.md`, and `skills/duet-vizier/system-prompt.md`. Two kinds of companion file are never set as a system prompt. A calibration file, named after the prompt file with `-calibration.md` and kept beside it, holds the key and the common reading that Duet's `orientation` returns to a session of that prompt. A specification keeps the reasoning behind a prompt; for `duet-vizier` it is `skills/duet-vizier/docs/system-prompt-spec.md`. A business gets one as its system prompt through the `system_prompt` field of its `context.json`, and Duet deploys it to Claude Code as the agent of the main session, to Codex as its instructions file, and to Antigravity as a custom agent that a session selects with `agy --agent <name>`.
 
 ### Public foundation: `duet-core`
 
-The public foundation is [`packages/instructions/duet-core.md` in Duet](https://github.com/Duet-Lab/duet/blob/main/packages/instructions/duet-core.md). Host installs it as the `duet-core` output style. This repository does not carry it as a prompt of its own; `duet-vizier` includes its body whole.
+The public foundation is `instructions/duet-core/duet-core.md`. Duet does not install it by itself: a workspace names it in `system_prompt` or includes it in its agent template. `duet-vizier` includes its body whole. What else is in that folder and how to use it is in its [`INDEX.md`](instructions/duet-core/INDEX.md).
 
-Use `duet-core` by itself for the standard Duet environment, or invoke the `duet-work` skill on top of it for the experimental work format. The `duet-vizier` system prompt is a character of its own with a skill of its own, and does not use `duet-work`. A business using the standard foundation does not need a `system_prompt` override.
+Use `duet-core` by itself for the standard Duet environment, or invoke the `duet-work` skill on top of it for the experimental work format. The `duet-vizier` system prompt is a character of its own with a skill of its own, and does not use `duet-work`. A business that uses the standard foundation names it in `system_prompt`: `@duet-work.git/instructions/duet-core/duet-core.md`.
 
 ### `duet-vizier`
 

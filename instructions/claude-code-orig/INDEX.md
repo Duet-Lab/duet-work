@@ -4,9 +4,9 @@ description: What Claude Code's default prompt gives a session, section by secti
 
 # Claude Code default prompt: reference for duet-core
 
-This folder documents what Claude Code's own default system prompt tells the model, one group of sections per file. It exists for the design of duet-core, the system prompt Duet installs into AI clients (`@Duet.git/packages/instructions/duet-core.md`).
+This folder documents what Claude Code's own default system prompt tells the model, one group of sections per file. It exists for the authors of prompts that Duet deploys to Claude Code, first of all duet-core (`../duet-core/duet-core.md`).
 
-The reason is a deployment change under consideration. Today Duet installs its prompt into Claude Code as an output style, which keeps Claude Code's default prompt and adds duet-core with little weight. Installed as a main-session agent (`--agent <name>` or the `agent` setting), duet-core becomes the system prompt itself, and Claude Code's default body disappears. Whatever the default body did for a session, duet-core then has to do itself, or decide it does not need.
+Duet deploys a workspace's prompt to Claude Code as a main-session agent (the `agent` setting). The prompt becomes the system prompt itself, and Claude Code's default body disappears. Whatever the default body did for a session, the prompt has to do itself, or its author decides it does not need it. An output style, by contrast, keeps the default prompt and adds its own text with little weight; the files here compare the two modes, because some of the captures were made in output-style sessions.
 
 The parts of this analysis worth carrying into a prompt, rewritten as sections an author can include, are in `../claude-code-rework/`.
 
