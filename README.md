@@ -58,6 +58,10 @@ The Duet Vizier, the faithful version of the Duet assistant, as a business syste
 
 A self-contained work-session prompt with the Duet platform foundation, conversation rules, ticket operations, and work-folder memory. The agent manages the turn, using `turn_report` for its interpretation and `turn_plan` for a multi-step checklist; these tools display the supplied text and state, not a server-managed session. Uses the Backend tool set with `workspace_tree`. An alternative to `duet-core` plus `duet-work`, not an additional conversation layer.
 
+## Instruction references
+
+`instructions/claude-code-orig/` documents what Claude Code's default system prompt tells a session, section by section, and what a prompt deployed as a main-session agent loses of it. `instructions/claude-code-rework/` holds the parts worth keeping as three prompt sections, `trust.md`, `session.md` and `care.md`. Nothing includes them by default: the author of a system prompt chooses which of them it carries.
+
 ## Tests
 
 Run `./run-tests.sh` from the repository root; CI runs the same script. It tests each tool in an environment built only from the dependencies its own scripts declare, so a test passes only if the tool would run on a user's machine. How tools and their tests are laid out is in `skills/duet-tools/references/writing-a-tool.md`.

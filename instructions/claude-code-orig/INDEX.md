@@ -8,6 +8,8 @@ This folder documents what Claude Code's own default system prompt tells the mod
 
 The reason is a deployment change under consideration. Today Duet installs its prompt into Claude Code as an output style, which keeps Claude Code's default prompt and adds duet-core with little weight. Installed as a main-session agent (`--agent <name>` or the `agent` setting), duet-core becomes the system prompt itself, and Claude Code's default body disappears. Whatever the default body did for a session, duet-core then has to do itself, or decide it does not need.
 
+The parts of this analysis worth carrying into a prompt, rewritten as sections an author can include, are in `../claude-code-rework/`.
+
 ## How to read these files
 
 Every file has the same structure: where the text lives in the request and which launch modes keep it; the text verbatim; what each instruction does; and what it means for Duet sessions, with recommendations marked as such. User-specific paths and names in the quotes are replaced with placeholders.
