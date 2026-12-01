@@ -353,7 +353,7 @@ It gives the model the current date, which it cannot know otherwise. Without it 
 
 ### For Duet sessions
 
-Duet can rely on it for dates in notes and ticket entries. For timestamps that must be exact or carry a time zone, the Duet MCP server already has a `timestamp` tool. duet-core does not mention it today; recommendation: name it there if exact timestamps matter.
+Duet can rely on it for dates in notes. The Duet tools date ticket entries themselves.
 
 ## `# Advisor Tool`
 
