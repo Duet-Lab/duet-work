@@ -166,7 +166,7 @@ Keep INDEX useful as an entry point: retain the purpose, durable rules, and navi
 
 ## Scripts in Synced Folders
 
-Workspaces live in cloud-synced folders and have no git, so nothing is ever installed into them: no `venv` or `.venv`, no `pip install`, no `node_modules`, `package.json` or `deno.json`. A single environment is thousands of files with symlinks that the sync client will sync forever. A utility script declares its dependencies inside itself, pinned to exact versions, and runs through a tool that keeps the environment in its own cache, outside the synced folder:
+Workspaces live in cloud-synced folders, so nothing is ever installed into them: no `venv` or `.venv`, no `pip install`, no `node_modules`, `package.json` or `deno.json`. A single environment is thousands of files with symlinks that the sync client will sync forever. A utility script declares its dependencies inside itself, pinned to exact versions, and runs through a tool that keeps the environment in its own cache, outside the synced folder:
 
 - Python runs with `uv run --script scripts/name.py`; dependencies go in the PEP 723 header (`# /// script` … `# ///`), pinned with `==`, direct imports only. A script on the standard library alone needs no header.
 - TypeScript and JavaScript run with `deno run` and explicit permissions; each dependency is pinned in its import (`npm:zod@3.25.76`, `jsr:@std/csv@1.0.6`), and the first line is a comment with the full run command, the only place the permissions are written down.
