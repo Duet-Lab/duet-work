@@ -136,7 +136,7 @@ Keep the tool if Duet sessions delegate; the guidance is good and duet-core has 
 
 **Overlap:** `isolation: "worktree"` creates a temporary git worktree outside `add_worktree`. duet-core's rule is about a ticket's branch and worktree, so a throwaway worktree for a subagent is arguably outside it, but it still creates branches in a product repository the user did not ask for. The deferred `EnterWorktree` tool raises the same question. Recommendation: duet-core should say whether temporary worktrees are allowed in Duet product repositories.
 
-**Fit:** duet-core's **Workspaces and tickets** section allows, in a workspace that does not own a ticket, to "hand its work to an agent of an allowed workspace". The Agent tool is the mechanism, and the "brief it like the peer it is" paragraph is the quality bar for that handoff.
+**Fit:** when a Duet session hands a ticket's work to another agent, the Agent tool is the mechanism, and the "brief it like the peer it is" paragraph is the quality bar for that handoff.
 
 ## AskUserQuestion
 
