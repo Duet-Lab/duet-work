@@ -6,7 +6,7 @@ description: What Claude Code's default prompt gives a session, section by secti
 
 This folder documents what Claude Code's own default system prompt tells the model, one group of sections per file. It exists for the authors of prompts that Duet deploys to Claude Code, first of all duet-core (`../duet-core/duet-core.md`).
 
-Duet deploys a workspace's prompt to Claude Code as a main-session agent (the `agent` setting). The prompt becomes the system prompt itself, and Claude Code's default body disappears. Whatever the default body did for a session, the prompt has to do itself, or its author decides it does not need it. An output style, by contrast, keeps the default prompt and adds its own text with little weight; the files here compare the two modes, because some of the captures were made in output-style sessions.
+Duet deploys a replacing agent's prompt (`keep_coding_instructions: false`) to Claude Code as a main-session agent (the `agent` setting). The prompt becomes the system prompt itself, and Claude Code's default body disappears. Whatever the default body did for a session, the prompt has to do itself, or its author decides it does not need it. An output style, by contrast, keeps the default prompt and adds its own text with little weight; the files here compare the two modes, because some of the captures were made in output-style sessions.
 
 The parts of this analysis worth carrying into a prompt, rewritten as sections an author can include, are in `../claude-code-rework/`.
 

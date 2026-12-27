@@ -331,7 +331,7 @@ Some entries carry rules that matter outside their own skill. `update-config` sa
 
 ### For Duet sessions
 
-Duet relies on this list for its own skills: a workspace's boot skill is reachable only because its description appears here. Recommendation: write the descriptions of Duet-deployed skills as trigger rules aimed at this list, because in agent mode the default prompt's line about `/<skill-name>` is gone and this list plus the `Skill` tool description are all that route the model to a skill.
+Duet relies on this list for the skills it deploys: a project's skill is reachable only because its description appears here. Recommendation: write the descriptions of Duet-deployed skills as trigger rules aimed at this list, because in agent mode the default prompt's line about `/<skill-name>` is gone and this list plus the `Skill` tool description are all that route the model to a skill.
 
 Recommendation: the account-synced skills compete with duet-core. The `docs` skill's claim on documents conflicts with duet-core's **Memory** section, which says every knowledge target "is a visible file in a folder the user controls". The investigation notes list settings that turn account skills and plugins off (`syncClaudeAiSkills: false`, `syncClaudeAiPlugins: false`, `disableBundledSkills`); they are documented but untested, and the user, not a session, changes settings, per the **Never edit client settings yourself** rule in duet-core's **The manifest — `context.json`** section.
 
@@ -494,4 +494,4 @@ Only with the matching tool: the deferred tools list (`ToolSearch`), agent types
 
 Only in output-style mode: the `# Output Style` section. Only in the default and output-style modes: the `gitStatus` snapshot.
 
-Recommendation: duet-core should name the Duet agent's tool set as a design input. Dropping `Skill` removes access to the workspace's boot skill, dropping `ToolSearch` may cut off every Duet MCP tool, and dropping `Agent` removes delegation; each of those also removes a block of injected text, which is the only lever that shrinks this message.
+Recommendation: duet-core should name the Duet agent's tool set as a design input. Dropping `Skill` removes access to the project's skills, dropping `ToolSearch` may cut off every Duet MCP tool, and dropping `Agent` removes delegation; each of those also removes a block of injected text, which is the only lever that shrinks this message.

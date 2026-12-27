@@ -4,7 +4,7 @@ description: Prompts an agent bundle can build on, duet-core first
 
 # duet-core and its companions
 
-Prompt texts for the author of a project's instruction bundle (`<Project>/instructions/<bundle>/agents/<Name>.md`). Duet installs none of them by itself: a project gets an agent only when its `context.json` declares `"agent": "<Name>"`.
+Prompt texts for the author of an instruction bundle (`<Project>/instructions/<bundle>/agents/<Name>.md`). Duet installs none of them by itself: a session gets one only through an agent definition that includes it. Such a specialist agent runs only in BB, where each thread chooses its agent; a project folder opened in VS Code always gets Duet's additive `GeneralPurpose`, and its `context.json` names no agent.
 
 ## Files
 
@@ -16,25 +16,32 @@ Prompt texts for the author of a project's instruction bundle (`<Project>/instru
 
 ## Using a file
 
-Include the prompt part in an agent definition `<Project>/instructions/<bundle>/agents/<Name>.md` with a Mustache partial, and select that agent in `context.json`:
+Include the prompt part in an agent definition `<Project>/instructions/<bundle>/agents/<Name>.md` with a Mustache partial. The agent's own modules are listed in its frontmatter:
 
 ```markdown
 ---
 name: ExampleAgent
 description: Project assistant
+modules:
+  - "@ExampleBusiness/instructions/example/modules/drafting"
 ---
 
 {{> @duet-work.git/instructions/duet-core/duet-core.md}}
 ```
 
+A project can give modules to every agent working in its tickets' workspaces, beside each agent's own, with `modules` in its `context.json`. Its `skills` stay the client's standard skills, deployed unchanged into the project folder and the BB environments of its tickets' workspaces:
+
 ```json
 {
   "version": 4,
-  "agent": "ExampleAgent"
+  "modules": ["@ExampleBusiness/instructions/example/modules/review"],
+  "skills": ["@duet-work.git/skills/duet-tools"]
 }
 ```
 
-This needs `duet-work` among the project's `git_repos` or `reference_repos` (so `@duet-work.git` is cloned under `@DuetData/repos/duet-work.git`).
+Where BB installs modules and how a session loads them and runs their scripts is in the repository's [`README.md`](../../README.md), under "System prompts".
+
+The include needs `duet-work` among the project's `git_repos` or `reference_repos` (so `@duet-work.git` is cloned under `@DuetData/repos/duet-work.git`).
 
 ## Copies
 

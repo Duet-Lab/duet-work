@@ -26,4 +26,4 @@ File-based conversations, MessageRolls, are not in this folder: they are a tool 
 
 ## The system prompt's own files
 
-`system-prompt.md`, its companion `system-prompt-calibration.md` and the folder `docs/` belong to the system prompt and are not part of the library. A project packages the agent in an instruction bundle (`<Project>/instructions/<bundle>/agents/<Name>.md`), selects it through the `agent` field of its manifest (`context.json`), and wires this library as an agent module or declares standalone skills such as `duet-tools` in `skills`, so that Duet deploys them together.
+`system-prompt.md`, its companion `system-prompt-calibration.md` and the folder `docs/` belong to the system prompt and are not part of the library. The agent is packaged in an instruction bundle (`<Project>/instructions/<bundle>/agents/<Name>.md`) and runs in BB threads, which choose their agent; a manifest (`context.json`) names no agent. The project declares this library and `duet-tools` in the `skills` of its manifest, so that Duet deploys them together into the session's skills folder.

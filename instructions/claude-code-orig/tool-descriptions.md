@@ -225,7 +225,7 @@ Deferred tools appear by name in a message from the system. Until fetched, only 
 
 **Ordering tension:** "call this tool first" competes with duet-core's **Orientation** section, which makes `orientation` "a blocking gate: do not proceed with any work until you have done what the response says". If the first user message matches a skill (say, "make a slide deck"), the model may load the skill before orientation. Recommendation: duet-core should say that the gate comes before any skill, including one the user names.
 
-**Dependency:** every Duet MCP tool is deferred, so `ToolSearch` is what makes the gate reachable. Recommendation: a Duet agent's `tools` must keep `ToolSearch` (or the team must test the alternative first), and keep `Skill` if the workspace uses a boot skill.
+**Dependency:** every Duet MCP tool is deferred, so `ToolSearch` is what makes the gate reachable. Recommendation: a Duet agent's `tools` must keep `ToolSearch` (or the team must test the alternative first), and keep `Skill` if the project declares skills.
 
 ## Artifact (live capture only)
 
