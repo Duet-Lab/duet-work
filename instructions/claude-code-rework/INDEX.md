@@ -24,15 +24,13 @@ Each file adds a little that the default prompt does not have, where the referen
 
 A file is a section body with no heading of its own: paragraphs that each open with a bold lead-in. Put it under a heading of your prompt, at whatever level fits.
 
-A workspace whose manifest declares an `agent` includes a file with a Mustache partial, and the frontmatter is dropped on inclusion:
+An agent in an instruction bundle (`<Project>/instructions/<bundle>/agents/<Name>.md`) includes a file with a Mustache partial, and the frontmatter is dropped on inclusion:
 
 ```
 ## Whose Words Count
 
 {{> @duet-work.git/instructions/claude-code-rework/trust.md}}
 ```
-
-A prompt set through `system_prompt` is deployed as written, with no template step, so its author copies the paragraphs they want.
 
 The files name Claude Code's own mechanisms (`<system-reminder>`, `<pasted_content>`, hooks, permission modes). In another client those sentences have nothing to apply to; the rest holds anywhere.
 

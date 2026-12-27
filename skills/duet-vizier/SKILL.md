@@ -18,7 +18,7 @@ The Duet Vizier is a character set by that system prompt, `system-prompt.md` in 
 - `references/dev-curation.md`: software investigation, implementation, code review and the writing of a skill, done by executors. `references/dev-curation-claude.md` and `references/dev-curation-codex.md` describe, for each client, how the Curator observes its executors.
 - `references/instruction-authoring.md`: writing instructions for agents; it is given to the executor who writes them.
 - `references/thesaurus-writing.md`: a ticket's thesaurus.
-- `references/workspace-curation.md`: the procedure of the `workspace-curation` routine.
+- `references/project-curation.md`: the procedure of the `project-curation` routine.
 
 ## Tools from `duet-tools`
 
@@ -26,4 +26,4 @@ File-based conversations, MessageRolls, are not in this folder: they are a tool 
 
 ## The system prompt's own files
 
-`system-prompt.md`, its companion `system-prompt-calibration.md` and the folder `docs/` belong to the system prompt and are not part of the library. A business sets the prompt through the `system_prompt` field of its manifest and declares this skill and `duet-tools` in `skills`, so that Duet deploys the library and its tools with it.
+`system-prompt.md`, its companion `system-prompt-calibration.md` and the folder `docs/` belong to the system prompt and are not part of the library. A project packages the agent in an instruction bundle (`<Project>/instructions/<bundle>/agents/<Name>.md`), selects it through the `agent` field of its manifest (`context.json`), and wires this library as an agent module or declares standalone skills such as `duet-tools` in `skills`, so that Duet deploys them together.

@@ -1,6 +1,6 @@
-# Business curation
+# Project curation
 
-The procedure of a routine whose `routine-type` is `workspace-curation`: the standing work of watching one business as a whole. The agent in its chat is the business's Curator. This file holds the method shared by every business; the routine's own `INDEX.md` holds what belongs to its business — its purpose there, local checks, the current focus and the limits of what I have actually asked for.
+The procedure of a routine whose `routine-type` is `project-curation`: the standing work of watching one project (business or desk) as a whole. The agent in its chat is the project's Curator. This file holds the method shared by every project; the routine's own `INDEX.md` holds what belongs to its project — its purpose there, local checks, the current focus and the limits of what I have actually asked for.
 
 ## What curation is
 
@@ -13,14 +13,14 @@ The routine never completes. Finishing a cleanup, a discussion or a ticket does 
 ## The folder
 
 - `INDEX.md` — the handoff to the next chat: current focus, unfinished matters, whose move it is, the limits of the assignment.
-- `Grand_picture.md` — the business-wide counterpart of a program's big picture: the map of the whole business and the questions it raises for me.
+- `Grand_picture.md` — the business-wide counterpart of an initiative's big picture: the map of the whole business and the questions it raises for me.
 - `Backlog.md` — unfinished and deferred matters of curation. It is the Curator's memory, not a queue to execute.
 - `archive/` — closed one-off episodes, with a short `INDEX.md`. Their reports are history, not current instructions.
 
 ## The cycle
 
 1. Read the composition and states of the works from the `tickets` tool. Do not copy them into files: the tool reads the folders and is always right, and a copy is stale after the first move.
-2. Check where each work belongs and how works connect: to programs, to standing folders, to repositories.
+2. Check where each work belongs and how works connect: to initiatives, to standing folders, to repositories.
 3. Find the changes that need my decision: close, open, move, split.
 4. Update the grand picture and the handoff.
 

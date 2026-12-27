@@ -1,34 +1,40 @@
 ---
-description: Prompts a workspace can build on, duet-core first
+description: Prompts an agent bundle can build on, duet-core first
 ---
 
 # duet-core and its companions
 
-Prompt texts for the author of a workspace's system prompt. Duet installs none of them by itself: a workspace gets one only when its manifest asks for it.
+Prompt texts for the author of a project's instruction bundle (`<Project>/instructions/<bundle>/agents/<Name>.md`). Duet installs none of them by itself: a project gets an agent only when its `context.json` declares `"agent": "<Name>"`.
 
 ## Files
 
 | File | What it gives a session |
 |---|---|
-| `duet-core.md` | How to work with Duet: the workspace tree, orientation, workspaces and tickets, the Duet tools, alpha paths, memory policy, scripts in synced folders, writing rules, and the ontology that maps the user's words (business, venture, area, desk) onto the platform |
+| `duet-core.md` | How to work with Duet: the project tree, orientation, projects, workspaces and tickets, the Duet tools (`project_tree`, `resolve_paths`, ticket tools), alpha paths, memory policy, scripts in synced folders, writing rules, and the ontology that maps the user's words (venture, business, area, desk) onto project folders |
 | `pragmatic.md` | General rules of pragmatic engineering work |
 | `safe.md` | One rule: stop and ask before an irreversible action |
 
 ## Using a file
 
-As the whole prompt, name the file in the manifest. A file without a `name` in its frontmatter gives the prompt its own file name, here `duet-core`:
+Include the prompt part in an agent definition `<Project>/instructions/<bundle>/agents/<Name>.md` with a Mustache partial, and select that agent in `context.json`:
 
-```json
-"system_prompt": "@duet-work.git/instructions/duet-core/duet-core.md"
-```
+```markdown
+---
+name: ExampleAgent
+description: Project assistant
+---
 
-As a part of a prompt, in a workspace whose manifest declares an `agent`, include it with a Mustache partial:
-
-```
 {{> @duet-work.git/instructions/duet-core/duet-core.md}}
 ```
 
-Both need this repository among the workspace's `git_repos` or `reference_repos`, as `duet-work`.
+```json
+{
+  "version": 4,
+  "agent": "ExampleAgent"
+}
+```
+
+This needs `duet-work` among the project's `git_repos` or `reference_repos` (so `@duet-work.git` is cloned under `@DuetData/repos/duet-work.git`).
 
 ## Copies
 
